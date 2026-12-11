@@ -1,0 +1,15 @@
+{
+  "name": "apitap",
+  "version": "0.69.3",
+  "description": "Wire-speed data movement, daemonless batch CDC, and cross-database SQL across Postgres, MySQL, ClickHouse, BigQuery, S3, and Apache Iceberg in 256 MB.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "apitap": {
+      "command": "uvx",
+      "args": ["apitap-mcp"],
+      "env": {
+        "APITAP_MCP_ALLOW_TRANSFER": "0"
+      }
+    }
+  }
+}

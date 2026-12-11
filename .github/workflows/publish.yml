@@ -1,0 +1,57 @@
+name: publish
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  build-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - name: Build wheel and sdist
+        run: uv build
+      - name: Smoke-test stdio MCP protocol
+        run: |
+          uv run --no-project --with dist/*.whl python - <<'PY'
+          import json, subprocess, shutil
+          exe = shutil.which("apitap-mcp")
+          assert exe, "apitap-mcp entrypoint missing"
+          p = subprocess.Popen([exe], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+          p.stdin.write((json.dumps({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26"}}) + "\n").encode())
+          p.stdin.flush()
+          init = json.loads(p.stdout.readline().decode())
+          assert init["result"]["serverInfo"]["name"] == "apitap-mcp", init
+          p.stdin.write((json.dumps({"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}) + "\n").encode())
+          p.stdin.flush()
+          tools = json.loads(p.stdout.readline().decode())
+          assert len(tools["result"]["tools"]) == 7, tools
+          p.stdin.close()
+          p.wait(timeout=5)
+          print("MCP smoke test passed: 7 tools verified")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/*
+          if-no-files-found: error
+
+  pypi:
+    needs: [build-and-smoke]
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Publish to PyPI via OIDC Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/

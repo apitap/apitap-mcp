@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "apitap": {
+      "command": "uvx",
+      "args": ["apitap-mcp"],
+      "env": {
+        "APITAP_MCP_ALLOW_TRANSFER": "0"
+      }
+    }
+  }
+}
