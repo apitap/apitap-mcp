@@ -1,8 +1,8 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.apitap/apitap-mcp",
-  "description": "Move tables, run log_based CDC, inspect schemas, and execute cross-DB SQL across Postgres, MySQL, ClickHouse, BigQuery, S3 & Iceberg in 256 MB.",
-  "status": "active",
+  "title": "apitap MCP Server",
+  "description": "Wire-speed DB transfer, batch CDC & cross-DB SQL across Postgres, MySQL, ClickHouse & Iceberg.",
   "repository": {
     "url": "https://github.com/apitap/apitap-mcp",
     "source": "github"
@@ -11,7 +11,6 @@
   "packages": [
     {
       "registryType": "pypi",
-      "registryBaseUrl": "https://pypi.org",
       "identifier": "apitap-mcp",
       "version": "0.69.3",
       "runtimeHint": "uvx",
@@ -21,7 +20,7 @@
       "environmentVariables": [
         {
           "name": "APITAP_MCP_ALLOW_TRANSFER",
-          "description": "Set to 1 to allow apitap_run_transfer to execute live transfers (0 = safe dry-run code generation).",
+          "description": "Set to 1 to allow apitap_run_transfer to execute live transfers (0 = safe dry-run).",
           "isRequired": false,
           "isSecret": false
         }
