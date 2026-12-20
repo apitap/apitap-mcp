@@ -7,12 +7,12 @@
     "url": "https://github.com/apitap/apitap-mcp",
     "source": "github"
   },
-  "version": "0.72.0",
+  "version": "0.73.0",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "apitap-mcp",
-      "version": "0.72.0",
+      "version": "0.73.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"

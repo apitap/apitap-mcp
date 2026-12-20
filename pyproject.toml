@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "apitap-mcp"
-version = "0.72.0"
+version = "0.73.0"
 description = "Official Model Context Protocol (MCP) server and AI Harness for apitap — wire-speed data transfer, batch CDC, and cross-database SQL in 256 MB."
 readme = "README.md"
 license = { text = "MIT" }
@@ -35,7 +35,7 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-engine = ["apitap>=0.72.0", "polars>=1.0.0", "pyarrow>=15.0.0"]
+engine = ["apitap>=0.73.0", "polars>=1.0.0", "pyarrow>=15.0.0"]
 
 [project.scripts]
 apitap-mcp = "apitap_mcp.server:main"
